@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+<h2>Edit Course</h2>
+<form action="/courses/<%= course._id %>/edit" method="POST">
+    <div>
+        <label>Course Name (Cannot be changed):</label>
+        <!-- Rule #4: courseName is readonly -->
+        <input type="text" name="courseName" value="<%= course.courseName %>" readonly>
+    </div>
+    <div>
+        <label>Price:</label>
+        <input type="number" name="price" value="<%= course.price %>" required>
+    </div>
+    <div>
+        <label>Image URL:</label>
+        <input type="text" name="image" value="<%= course.image %>" required>
+    </div>
+    <div>
+        <label>Duration:</label>
+        <input type="text" name="duration" value="<%= course.duration %>" required>
+    </div>
+    <div>
+        <label>Start Date:</label>
+        <!-- Formatting date to YYYY-MM-DD for the input field -->
+        <input type="date" name="courseStartDate" 
+               value="<%= course.courseStartDate.toISOString().split('T')[0] %>" required>
+    </div>
+    <button type="submit">Update Course</button>
+</form>
+
+<a href="/courses/<%= course._id %>">Cancel</a>
+
+<%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+<h2>User Registration</h2>
+<form action="/register" method="POST">
+    <div>
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Gender:</label>
+        <!-- Mandatory field per schema table -->
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+    <div>
+        <label>Phone Number:</label>
+        <input type="number" name="number" required>
+    </div>
+    <div>
+        <label>Password:</label>
+        <input type="password" name="password" required>
+    </div>
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a href="/login">Login here</a></p>
+
+<%- include('../partials/footer') %>
+</body>
+</html>

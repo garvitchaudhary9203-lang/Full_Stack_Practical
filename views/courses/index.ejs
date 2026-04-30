@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+<h1>Available Courses</h1>
+
+<div class="course-list">
+    <% allCourses.forEach(course => { %>
+        <div style="border: 1px solid #ccc; margin: 10px; padding: 10px;">
+            <h3><%= course.courseName %></h3>
+            <p>Price: <%= course.price %></p>
+            <a href="/courses/<%= course._id %>">View Details</a>
+        </div>
+    <% }) %>
+</div>
+
+<%- include('../partials/footer') %>
+</body>
+</html>

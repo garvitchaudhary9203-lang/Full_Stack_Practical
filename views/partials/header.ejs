@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Exam - Courses</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav style="display: flex; justify-content: space-between; padding: 10px; background: #f4f4f4;">
+        <div>
+            <a href="/courses">Home</a>
+            <a href="/course/new">Add Course</a>
+        </div>
+        <div>
+            <% if (currentUser) { %>
+                <!-- Rule #5: Show name on top right -->
+                <span style="font-weight: bold; margin-right: 10px;"><%= currentUser.name %></span>
+                <a href="/logout">Logout</a>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            <% } %>
+        </div>
+    </nav>
+    <hr>

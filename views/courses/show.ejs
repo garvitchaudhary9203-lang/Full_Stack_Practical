@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <%- include('../partials/header') %>
+
+<div class="course-detail">
+    <h1><%= course.courseName %></h1>
+    <img src="<%= course.image %>" alt="<%= course.courseName %>" style="max-width: 300px;">
+    <p><strong>Price:</strong> <%= course.price %></p>
+    <p><strong>Duration:</strong> <%= course.duration %></p>
+    <p><strong>Start Date:</strong> <%= course.courseStartDate.toDateString() %></p>
+
+    <div style="margin-top: 20px;">
+        <a href="/courses/<%= course._id %>/edit">Edit this Course</a>
+        
+        <!-- Delete Functionality (Rule #2) -->
+        <form action="/courses/<%= course._id %>/delete" method="POST" style="display:inline;">
+            <button type="submit" onclick="return confirm('Are you sure?')">Delete Course</button>
+        </form>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>
+</body>
+</html>
